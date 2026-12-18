@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Added · 1Click Cart</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="grid min-h-screen place-items-center bg-gradient-to-br from-indigo-50 to-fuchsia-50 p-4">
+  <div class="w-full max-w-sm rounded-3xl bg-white p-6 text-center shadow-2xl">
+    {% if ok %}
+    <div class="mx-auto grid size-14 place-items-center rounded-full bg-emerald-100 text-2xl text-emerald-600">✓</div>
+    <h1 class="mt-3 text-xl font-extrabold">Item added to 1Click Cart!</h1>
+    {% if item.image_url %}<img src="{{ item.image_url }}" referrerpolicy="no-referrer" alt="" class="mx-auto mt-4 size-28 rounded-2xl object-cover">{% endif %}
+    <p class="mt-3 line-clamp-2 text-sm font-medium">{{ item.title }}</p>
+    <p class="mt-1 text-sm text-slate-500">{{ item.source_platform }}{% if item.price %} · {{ item.currency }} {{ item.price }}{% endif %} · Qty {{ item.quantity }}</p>
+    <a href="{% url 'cart' %}" target="_blank" class="mt-5 block rounded-full bg-gradient-to-r from-indigo-500 to-fuchsia-500 py-3 text-sm font-bold text-white shadow-lg">View cart</a>
+    <button onclick="window.close()" class="mt-2 w-full rounded-full py-2 text-sm font-semibold text-slate-500 hover:bg-slate-100">Keep shopping</button>
+    {% else %}
+    <div class="mx-auto grid size-14 place-items-center rounded-full bg-rose-100 text-2xl text-rose-600">!</div>
+    <h1 class="mt-3 text-xl font-extrabold">Couldn't read this product</h1>
+    <p class="mt-2 text-sm text-slate-500">Open a product detail page and try again.</p>
+    <button onclick="window.close()" class="mt-5 w-full rounded-full bg-slate-900 py-3 text-sm font-bold text-white">Close</button>
+    {% endif %}
+  </div>
+</body>
+</html>

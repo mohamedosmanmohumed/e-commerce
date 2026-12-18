@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "1Click Cart",
+  "version": "1.0.0",
+  "description": "Adds a floating + button on Amazon, SHEIN, iHerb and YesStyle pages that saves the product to your 1Click Cart.",
+  "permissions": ["storage"],
+  "options_ui": { "page": "options.html", "open_in_tab": true },
+  "content_scripts": [{
+    "matches": [
+      "*://*.amazon.com/*", "*://*.amazon.co.uk/*", "*://*.amazon.ae/*", "*://*.amazon.sa/*",
+      "*://*.shein.com/*", "*://*.iherb.com/*", "*://*.yesstyle.com/*"
+    ],
+    "js": ["content.js"],
+    "run_at": "document_idle"
+  }]
+}

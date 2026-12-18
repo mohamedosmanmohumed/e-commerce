@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" class="h-full bg-slate-50">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{% block title %}1Click Cart{% endblock %}</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+    @theme { --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif; }
+  </style>
+</head>
+<body class="min-h-full bg-gradient-to-b from-indigo-50 via-white to-fuchsia-50 text-slate-800 antialiased">
+  <header class="sticky top-0 z-40 border-b border-white/60 bg-white/80 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
+      <a href="{% url 'marketplace' %}" class="flex items-center gap-2 text-lg font-extrabold tracking-tight">
+        <span class="grid size-9 place-items-center rounded-xl bg-gradient-to-br from-indigo-500 to-fuchsia-500 text-xl text-white shadow-lg shadow-indigo-500/30">+</span>
+        1Click<span class="text-indigo-600">Cart</span>
+      </a>
+      <a href="{% url 'cart' %}" class="relative rounded-full bg-slate-900 px-4 py-2 text-sm font-semibold text-white shadow transition hover:bg-slate-700">
+        Cart
+        <span class="ml-1 inline-grid min-w-5 place-items-center rounded-full bg-fuchsia-500 px-1.5 text-xs">{{ cart_count }}</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-5xl px-4 pb-32 pt-6 sm:pt-10">{% block content %}{% endblock %}</main>
+
+  {% if messages %}
+  <div id="toast" class="fixed inset-x-4 bottom-24 z-50 mx-auto max-w-sm space-y-2 sm:bottom-6 sm:right-6 sm:left-auto sm:mx-0">
+    {% for m in messages %}
+    <div class="flex items-center justify-between gap-3 rounded-2xl bg-slate-900 px-4 py-3 text-sm font-medium text-white shadow-2xl">
+      <span>{{ m }}</span>
+    </div>
+    {% endfor %}
+  </div>
+  <script>setTimeout(() => document.getElementById('toast')?.remove(), 4000)</script>
+  {% endif %}
+
+  <nav class="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/90 backdrop-blur-xl pb-[env(safe-area-inset-bottom)] sm:hidden">
+    <div class="mx-auto grid max-w-md grid-cols-2 text-xs font-semibold">
+      <a href="{% url 'marketplace' %}" class="flex flex-col items-center gap-1 py-3 {% if request.resolver_match.url_name == 'marketplace' %}text-indigo-600{% else %}text-slate-500{% endif %}">
+        <svg class="size-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10l9-7 9 7v10a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1V10z"/></svg>
+        Markets
+      </a>
+      <a href="{% url 'cart' %}" class="relative flex flex-col items-center gap-1 py-3 {% if request.resolver_match.url_name == 'cart' %}text-indigo-600{% else %}text-slate-500{% endif %}">
+        <svg class="size-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l3-8H5.4M7 13L5.4 5M7 13l-2 4h13M9 21a1 1 0 100-2 1 1 0 000 2zm9 0a1 1 0 100-2 1 1 0 000 2z"/></svg>
+        Cart ({{ cart_count }})
+      </a>
+    </div>
+  </nav>
+</body>
+</html>

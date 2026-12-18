@@ -1,0 +1,62 @@
+{% extends 'shop/base.html' %}
+{% block content %}
+<section class="text-center">
+  <h1 class="text-3xl font-black tracking-tight sm:text-5xl">Shop anywhere.<br><span class="bg-gradient-to-r from-indigo-600 to-fuchsia-600 bg-clip-text text-transparent">Check out once.</span></h1>
+  <p class="mx-auto mt-3 max-w-xl text-sm text-slate-600 sm:text-base">Browse your favourite stores, tap the floating <b>+</b> button, and the product lands in your 1Click Cart. The store's own cart is never touched.</p>
+</section>
+
+<section class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-5">
+  {% for m in markets %}
+  <a href="{{ m.url }}" target="_blank" rel="noopener" class="group relative overflow-hidden rounded-3xl bg-gradient-to-br {{ m.color }} p-4 text-white shadow-lg transition hover:-translate-y-1 hover:shadow-2xl sm:p-6">
+    <div class="text-xl font-extrabold sm:text-2xl">{{ m.name }}</div>
+    <div class="mt-1 text-xs text-white/80">{{ m.tag }}</div>
+    <div class="mt-6 inline-flex items-center gap-1 rounded-full bg-white/20 px-3 py-1 text-xs font-semibold backdrop-blur">Browse <span class="transition group-hover:translate-x-1">→</span></div>
+  </a>
+  {% endfor %}
+</section>
+
+<section class="mt-8 rounded-3xl border border-white bg-white/90 p-5 shadow-xl shadow-indigo-100 sm:p-8">
+  <h2 class="text-lg font-bold">Add a product to your cart</h2>
+  <p class="mt-1 text-sm text-slate-600">Paste a product link from any store. We read the title, price and image for you.</p>
+  <form method="post" action="{% url 'cart_add_link' %}" class="mt-4 space-y-3">
+    {% csrf_token %}
+    <div class="flex flex-col gap-3 sm:flex-row">
+      <input type="url" name="source_url" required placeholder="https://www.amazon.com/dp/..." class="min-w-0 flex-1 rounded-full border border-slate-300 px-5 py-3 text-sm outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100">
+      <button class="rounded-full bg-gradient-to-r from-indigo-500 to-fuchsia-500 px-7 py-3 text-sm font-bold text-white shadow-lg shadow-fuchsia-500/30 transition hover:brightness-110">Add to cart</button>
+    </div>
+    <details class="text-sm"><summary class="cursor-pointer font-semibold text-indigo-600">Enter details manually (if auto-detect fails)</summary>
+      <div class="mt-3 grid gap-3 sm:grid-cols-3">
+        <input name="title" placeholder="Title" class="rounded-xl border border-slate-300 px-4 py-2.5">
+        <input name="price" placeholder="Price e.g. $29.99" class="rounded-xl border border-slate-300 px-4 py-2.5">
+        <input type="url" name="image_url" placeholder="Image URL" class="rounded-xl border border-slate-300 px-4 py-2.5">
+      </div>
+    </details>
+  </form>
+</section>
+
+<section class="mt-10 rounded-3xl border border-white bg-white/80 p-5 shadow-xl shadow-indigo-100 backdrop-blur sm:p-8">
+  <h2 class="flex items-center gap-2 text-lg font-bold"><span class="grid size-7 place-items-center rounded-full bg-emerald-600 text-sm text-white">★</span> Recommended: browser extension (+ on every page)</h2>
+  <p class="mt-2 text-sm text-slate-600">In Edge/Chrome open <code class="rounded bg-slate-100 px-1">edge://extensions</code>, enable Developer mode, click <b>Load unpacked</b> and pick the project's <code class="rounded bg-slate-100 px-1">extension</code> folder. The + button then appears automatically on every Amazon, SHEIN, iHerb and YesStyle page.</p>
+  <h2 class="mt-8 flex items-center gap-2 text-lg font-bold"><span class="grid size-7 place-items-center rounded-full bg-indigo-600 text-sm text-white">1</span> Or: install the + bookmarklet</h2>
+  <p class="mt-2 text-sm text-slate-600">Drag this button to your bookmarks bar (on mobile: bookmark any page, then edit the bookmark's URL and paste the copied code).</p>
+  <div class="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center">
+    <a href="{{ bookmarklet }}" onclick="event.preventDefault();alert('Drag me to your bookmarks bar instead of clicking.')"
+       class="inline-flex cursor-grab items-center justify-center gap-2 rounded-full bg-gradient-to-r from-indigo-500 to-fuchsia-500 px-6 py-3 font-bold text-white shadow-lg shadow-fuchsia-500/30 active:cursor-grabbing">
+      <span class="text-2xl leading-none">+</span> 1Click Add
+    </a>
+    <button type="button" id="copy" class="rounded-full border border-slate-300 px-5 py-3 text-sm font-semibold hover:bg-slate-100">Copy code (mobile)</button>
+    <textarea id="code" class="sr-only" readonly>{{ bookmarklet }}</textarea>
+  </div>
+  <h2 class="mt-8 flex items-center gap-2 text-lg font-bold"><span class="grid size-7 place-items-center rounded-full bg-indigo-600 text-sm text-white">2</span> Open a store &amp; a product</h2>
+  <p class="mt-2 text-sm text-slate-600">Click the bookmark on a product page. A round <b>+</b> button floats at the bottom-right.</p>
+  <h2 class="mt-8 flex items-center gap-2 text-lg font-bold"><span class="grid size-7 place-items-center rounded-full bg-indigo-600 text-sm text-white">3</span> Tap +</h2>
+  <p class="mt-2 text-sm text-slate-600">Title, price, image and URL are read from the page's OpenGraph data and saved here.</p>
+  <p class="mt-6 rounded-xl bg-amber-50 p-3 text-xs text-amber-800">Stores block embedding in iframes (X-Frame-Options / CSP), so they open in a new tab and the + button is injected there.</p>
+</section>
+<script>
+  document.getElementById('copy').onclick = async (e) => {
+    await navigator.clipboard.writeText(document.getElementById('code').value);
+    e.target.textContent = 'Copied!';
+  };
+</script>
+{% endblock %}
